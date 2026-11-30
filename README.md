@@ -2,6 +2,84 @@
 
 提供可导入的中文 n8n 模板、原生客户端配置、合成输入、截图和真实结果。模板免费，API 按实际用量计费；首次验证保留合成样例。Key 只保存在自己的私密凭据中。
 
+## Python / Node SDK 最小 Chat 请求
+
+这段 QuickRouter 示例由项目维护团队整理。例子验证 Chat Completions，不代表所有模型都支持 Responses、流式或工具调用。
+
+先打开 [官网价格表](https://quickrouter.ai/pricing)进入实时全量目录，查找 `deepseek-v4.1-flash` 的 `Self-Deployed-1` 线路。2026-11-30 09:49（北京时间）复核时，该型号可在[官网全量价格数据](https://quickrouter.ai/api/model-pricing)查到；价格页默认前 20 款随目录排序变化。实际可用范围取决于令牌分组。本机通过环境变量 `QUICKROUTER_API_KEY` 注入 Key，不要写进文件或提交历史。以下两个例子任选其一；每个成功请求都可能按量扣费。先在一个空目录安装依赖，关掉 SDK 自动重试，让一次运行只尝试一次。
+
+### Python
+
+测试使用 Python 3.14.3、`openai==2.30.0`。在独立虚拟环境安装 `python -m pip install openai==2.30.0`，将代码保存为 `first_call.py`，运行 `python first_call.py`。
+
+~~~python
+import os
+from openai import APIStatusError, OpenAI
+
+with OpenAI(
+    api_key=os.environ["QUICKROUTER_API_KEY"],
+    base_url="https://api.quickrouter.ai/v1",
+    max_retries=0,
+    timeout=30.0,
+) as client:
+    try:
+        response = client.chat.completions.create(
+            model="deepseek-v4.1-flash",
+            messages=[{"role": "user", "content": "Reply only: QR_BASE_OK"}],
+            max_tokens=32,
+        )
+    except APIStatusError as exc:
+        raise SystemExit(f"HTTP {exc.status_code}; request_id={exc.request_id}") from None
+    print(response.model, response.choices[0].message.content)
+    if response.usage:
+        print(response.usage.prompt_tokens, response.usage.completion_tokens)
+~~~
+
+### Node.js
+
+测试使用 Node.js 24.16.0、`openai@7.43.0`。在独立目录安装 `npm install --save-exact openai@7.43.0`，将代码保存为 `first-call.mjs`，运行 `node first-call.mjs`。
+
+~~~js
+import OpenAI from "openai";
+
+const apiKey = process.env.QUICKROUTER_API_KEY;
+if (!apiKey) throw new Error("请在本机设置 QUICKROUTER_API_KEY");
+
+const client = new OpenAI({
+  apiKey,
+  baseURL: "https://api.quickrouter.ai/v1",
+  maxRetries: 0,
+  timeout: 30_000,
+});
+
+try {
+  const response = await client.chat.completions.create({
+    model: "deepseek-v4.1-flash",
+    messages: [{ role: "user", content: "Reply only: QR_BASE_OK" }],
+    max_tokens: 32,
+  });
+  console.log(response.model, response.choices[0].message.content);
+  if (response.usage) {
+    console.log(response.usage.prompt_tokens, response.usage.completion_tokens);
+  }
+} catch (error) {
+  if (!(error instanceof OpenAI.APIError)) throw error;
+  console.error("HTTP", error.status ?? "无响应", "request_id", error.request_id);
+  process.exitCode = 1;
+}
+~~~
+
+### 验收与反例
+
+正常的 SDK Base URL 是 `https://api.quickrouter.ai/v1`，SDK 再拼 `/chat/completions`。如果复制配置时多加一段 `/v1`，Base URL 会变成 `https://api.quickrouter.ai/v1/v1`，实际 POST 路径也会重复。修配置前先在脱敏请求记录里看真实路径。不要把完整的 Chat Completions URL 填入 SDK，也不要把 OpenAI SDK 的配置原样用在 Claude Code；Anthropic Base URL 用网关根地址。
+
+| 日期与证据 | 正确路径 | 错误路径 |
+| --- | --- | --- |
+| 2026-11-30，本地 SDK 夹具（Python `httpx.MockTransport`、Node 注入 `fetch`） | `POST /v1/chat/completions`；解析夹具 200 与 `QR_BASE_OK` | `POST /v1/v1/chat/completions`；SDK 报夹具 404 |
+| 2026-11-18，[历史公网 HTTP 脱敏回执](https://quickrouter.ai/downloads/api-first-call-20261118/openai-base-url.json) | `POST /v1/chat/completions`；HTTP 200，`QR_BASE_OK` | `POST /v1/v1/chat/completions`；HTTP 404，`invalid_request_error` |
+
+2026-11-30 的夹具使用占位 Bearer，没有向生产发送请求；历史 HTTP 回执是另一轮线上验证，不是本轮 SDK 测试。读者复跑的验收是看到响应正文、实际模型与用量；若返回 401，先检查 Key；若路径正确但报模型不存在，核对 ID 和分组。端点和授权请查 [QuickRouter 文档](https://doc.quickrouter.ai/)及[OpenAI 兼容接入说明](https://quickrouter.ai/openai-compatible)、[Python SDK](https://github.com/openai/openai-python)及 [Node SDK](https://github.com/openai/openai-node)。
+
 ## 六个中文业务工作流
 
 2026-11-02 在 n8n 2.16.0 原生执行，最终六份成功回执共 **1,099 tokens**，统一使用 gpt-4o-mini，每次 max_tokens=600、stream=false、无自动重试。修订与异常调用另外计费；已记录历史调用 2,569 tokens，不代表完整账单总额。未调用视频、图片、音频或嵌入模型。
