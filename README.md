@@ -2,6 +2,16 @@
 
 提供可导入的中文 n8n 模板、原生客户端配置、合成输入、截图和真实结果。模板免费，API 按实际用量计费；首次验证保留合成样例。Key 只保存在自己的私密凭据中。
 
+## Official & Community Ecosystem
+
+| Integration | Install or source | Upstream status |
+| --- | --- | --- |
+| Vercel AI SDK | [`quickrouter-ai-sdk-provider` on npm](https://www.npmjs.com/package/quickrouter-ai-sdk-provider) · [Source](https://github.com/YunSongMax/quickrouter-ai-sdk-provider) | Community provider package published. [Vercel documentation PR #25791](https://github.com/vercel/ai/pull/25791) is open. |
+| LangChain Python | [`langchain-quickrouter` on PyPI](https://pypi.org/project/langchain-quickrouter/) · [Source](https://github.com/YunSongMax/langchain-quickrouter) | Community package providing `ChatQuickRouter`. [LangChain listing request #8349](https://github.com/langchain-ai/docs/issues/8349) is open. |
+| Dify Model Provider | [Plugin source](https://github.com/YunSongMax/quickrouter-dify-plugin) | [Dify Marketplace submission #4093](https://github.com/langgenius/dify-plugins/pull/4093) is open. |
+| LiteLLM native provider proposal | [Provider PR #55951](https://github.com/BerriAI/litellm/pull/55951) · [Documentation PR #3430](https://github.com/BerriAI/litellm-docs/pull/3430) | Both upstream submissions are open. |
+| QuickRouter documentation and pricing | [API docs](https://doc.quickrouter.ai/) · [Live pricing](https://quickrouter.ai/pricing) · [Pricing JSON](https://quickrouter.ai/api/model-pricing) · [llms.txt](https://quickrouter.ai/llms.txt) | Public reference for API setup, catalog prices and documentation links. |
+
 ## Python / Node SDK 最小 Chat 请求
 
 这段 QuickRouter 示例由项目维护团队整理。例子验证 Chat Completions，不代表所有模型都支持 Responses、流式或工具调用。
