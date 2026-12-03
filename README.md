@@ -80,6 +80,17 @@ try {
 
 2026-11-30 的夹具使用占位 Bearer，没有向生产发送请求；历史 HTTP 回执是另一轮线上验证，不是本轮 SDK 测试。读者复跑的验收是看到响应正文、实际模型与用量；若返回 401，先检查 Key；若路径正确但报模型不存在，核对 ID 和分组。端点和授权请查 [QuickRouter 文档](https://doc.quickrouter.ai/)及[OpenAI 兼容接入说明](https://quickrouter.ai/openai-compatible)、[Python SDK](https://github.com/openai/openai-python)及 [Node SDK](https://github.com/openai/openai-node)。
 
+## Coding Agent Cookbook
+
+| 示例 | 核对内容 |
+| --- | --- |
+| [五款 Coding Agent 最小接入](cookbook/any-coding-agent/) | Claude Code、Cursor、Codex CLI、OpenCode 与 Cline 的协议、地址和排错 |
+| [OpenRouter 迁移](cookbook/openrouter-migration/) | 两套配置、同任务双跑、`provider` 与 `models` 迁移边界 |
+| [用量与缓存对账](cookbook/usage-and-cache-accounting/) | Node/Python 按请求去重，拆分普通输入、缓存读写和输出 |
+| [Claude Messages 网关](cookbook/claude-messages-gateway/) | 文本、工具回合、SSE 终态与 401 |
+
+协议与链接核对日期为 2026-11-30（北京时间）。在仓库根目录运行 `node --test cookbook/offline.test.mjs`（Node.js 20.3+ 和 Python 3.10+）复跑离线夹具。[协议与配置来源](cookbook/SOURCES.md)
+
 ## 六个中文业务工作流
 
 2026-11-02 在 n8n 2.16.0 原生执行，最终六份成功回执共 **1,099 tokens**，统一使用 gpt-4o-mini，每次 max_tokens=600、stream=false、无自动重试。修订与异常调用另外计费；已记录历史调用 2,569 tokens，不代表完整账单总额。未调用视频、图片、音频或嵌入模型。
