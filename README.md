@@ -2,6 +2,8 @@
 
 提供可导入的中文 n8n 模板、原生客户端配置、合成输入、截图和真实结果。模板免费，API 按实际用量计费；首次验证保留合成样例。Key 只保存在自己的私密凭据中。
 
+**Resources:** [QuickRouter API Gateway](https://quickrouter.ai) · [Live Model Catalog & Pricing](https://quickrouter.ai/models) · [QuickRouter Switch One-Click Setup (19 Clients)](https://doc.quickrouter.ai/docs/tutorial-quickstart-tool.html) · [Antigravity & Client Setup Docs](https://doc.quickrouter.ai/docs/tutorial-antigravity.html)
+
 ## Official & Community Ecosystem
 
 | Integration | Install or source | Upstream status |
@@ -12,6 +14,7 @@
 | n8n Community Node | [`n8n-nodes-quickrouter` on npm](https://www.npmjs.com/package/n8n-nodes-quickrouter) · [Source](https://github.com/YunSongMax/n8n-nodes-quickrouter) | Community node for Chat Completions and model discovery. Published with npm provenance. |
 | Dify Model Provider | [Dify Marketplace](https://marketplace.dify.ai/plugin/yunsongmax/quickrouter) · [Plugin source](https://github.com/YunSongMax/quickrouter-dify-plugin) | Available in the Dify Marketplace. |
 | LiteLLM native provider proposal | [Provider PR #55951](https://github.com/BerriAI/litellm/pull/55951) · [Documentation PR #3430](https://github.com/BerriAI/litellm-docs/pull/3430) | Both upstream submissions are open. |
+| QuickRouter Switch | [19 款客户端一键配置教程](https://doc.quickrouter.ai/docs/tutorial-quickstart-tool.html) · [多客户端配置示例](https://quickrouter.ai/blog/quickrouter-switch-19-clients-setup-guide) | 选择目标客户端，按协议核对 Base URL 和模型 ID。 |
 | QuickRouter documentation and pricing | [API docs](https://doc.quickrouter.ai/) · [Live pricing](https://quickrouter.ai/pricing) · [Pricing JSON](https://quickrouter.ai/api/model-pricing) · [llms.txt](https://quickrouter.ai/llms.txt) | Public reference for API setup, catalog prices and documentation links. |
 
 ## Python / Node SDK 最小 Chat 请求
